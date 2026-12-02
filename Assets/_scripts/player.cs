@@ -1,0 +1,58 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class player : MonoBehaviour
+{
+    [Header("Inscribed")]
+    public float speed = 30;
+    public float jumpHeight = 30;
+
+    private Rigidbody rigid;
+    private Vector3 input;
+
+    public bool hasKey = false;
+
+
+    void Start()
+    {
+        rigid = GetComponent<Rigidbody>();
+        rigid.sleepThreshold = 0f;
+    }
+
+    void Update()
+    {
+        Scene puzzle = SceneManager.GetSceneByName("_chest_puzzel");
+        if(!puzzle.isLoaded){
+        float hAxis = Input.GetAxis("Horizontal");
+
+        Vector3 pos = transform.position;
+        pos.x += hAxis * speed * Time.deltaTime;
+        transform.position = pos;
+
+       
+        if (pos.y <= -300f)
+        {
+            SceneManager.LoadScene("_end_screen_1");
+        }
+        }
+    }
+
+
+    void OnCollisionStay(Collision collision)
+    {
+         if (Input.GetKeyDown(KeyCode.W))
+        {
+            Jump();
+        }
+    }
+
+    void Jump()
+    {
+        Vector3 vel = rigid.velocity; 
+        vel.y = 0f;
+        rigid.velocity = vel;
+        rigid.AddForce(Vector3.up * jumpHeight, ForceMode.VelocityChange);
+    }
+}
