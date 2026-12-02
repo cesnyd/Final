@@ -16,17 +16,17 @@ public class Puzzle_Slots : MonoBehaviour
             case 0:
                 block.SetColor("_Color", Color.red);
                 GetComponent<Renderer>().SetPropertyBlock(block);
-                Debug.Log("Set RED");
+                //Debug.Log("Set RED");
                 break;
             case 1:
                 block.SetColor("_Color", Color.green);
                 GetComponent<Renderer>().SetPropertyBlock(block);
-                Debug.Log("Set GREEN");
+                //Debug.Log("Set GREEN");
                 break;
             case 2:
                 block.SetColor("_Color", Color.yellow);
                 GetComponent<Renderer>().SetPropertyBlock(block);
-                Debug.Log("Set YELLOW");
+                //Debug.Log("Set YELLOW");
                 break;
         }
 

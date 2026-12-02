@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 public class player : MonoBehaviour
 {
     [Header("Inscribed")]
@@ -13,6 +13,7 @@ public class player : MonoBehaviour
     private Vector3 input;
 
     public bool hasKey = false;
+    public Text text;
 
 
     void Start()
@@ -36,6 +37,10 @@ public class player : MonoBehaviour
         {
             SceneManager.LoadScene("_end_screen_1");
         }
+        }
+        if (hasKey)
+        {
+            text.enabled = true;
         }
     }
 

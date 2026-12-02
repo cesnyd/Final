@@ -5,6 +5,7 @@ using UnityEngine;
 public class main : MonoBehaviour
 {
     private TextVisible text;
+
     void Start()
     {
         GameObject textBox = GameObject.Find("Dialog");
@@ -12,6 +13,8 @@ public class main : MonoBehaviour
         text.SetVisible();
         text.Invoke("SetInvisible", 3);
         DontDestroyOnLoad(this.gameObject);
+
+
         
     }
 

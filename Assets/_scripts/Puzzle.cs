@@ -47,7 +47,7 @@ public class Puzzle : MonoBehaviour
             GameObject tempPiece = Colors[i];
             GameObject another = Spots[i];
             Puzzle_Slots slot = another.GetComponent<Puzzle_Slots>();
-            if(tempPiece = null) continue;
+            if(tempPiece == null) continue;
             if (slot.colorCheck()) continue;
             Puzzle_Piece AHHH = tempPiece.GetComponent<Puzzle_Piece>();
             AHHH.Set();
@@ -108,6 +108,8 @@ public class Puzzle : MonoBehaviour
                     player hotFix = player.GetComponent<player>();
                     hotFix.hasKey = true;
                     textbox.text = "You got the key already!";
+                    
+
                     BackToGame();
                     
   

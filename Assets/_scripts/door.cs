@@ -12,7 +12,7 @@ public class door : MonoBehaviour
     void Start()
     {
         character = GameObject.Find("Charcter");
-        GameObject box = GameObject.Find("Instructions");
+        GameObject box = GameObject.Find("DoorText");
         interaction = box.GetComponent<TextVisible>();
 
 
@@ -20,19 +20,18 @@ public class door : MonoBehaviour
 
     void OnCollisionStay(Collision collision) {
         if (collision.gameObject == character){
-            interaction.SetVisible();
-            interaction.Invoke("SetInvisible", 3);
+            
             if (Input.GetKey(KeyCode.E)){
                 if(player.hasKey == true)
                 {
-                    Debug.Log("You win!"); 
+                    SceneManager.LoadScene("_end_screen_2");
                 }
                 else
                 {
-                    Debug.Log("need key");
+                    interaction.SetVisible();
+                    interaction.Invoke("SetInvisible", 3);
                 }
             }
-            Debug.Log("Player touched door");
 
 
                 
