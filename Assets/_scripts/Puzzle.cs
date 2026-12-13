@@ -15,6 +15,7 @@ public class Puzzle : MonoBehaviour
     private TextMesh textbox;
 
 
+
         void Awake()
     {
         // Answer = new string[5];

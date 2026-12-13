@@ -9,14 +9,22 @@ public class Puzzle_Piece : MonoBehaviour
    
 
     private Vector3 StartPos;
+    private Transform child;
 
     public string color;
     public bool snapped = false;
+
+    void Start()
+    {
+        child = transform.GetChild(0);
+        child.transform.localPosition = Vector3.zero;
+    }
 
     void Awake()
     {
 
         StartPos = this.transform.position;
+        
 
     }
     void OnMouseDrag()
@@ -39,6 +47,8 @@ public class Puzzle_Piece : MonoBehaviour
     {
         Puzzle_Slots Slot = collision.gameObject.GetComponent<Puzzle_Slots>();
 
+        if(Slot != null){
+
             Vector3 SnapTo = collision.gameObject.transform.position;
             //Debug.Log("Collided with" + collision);
             this.transform.position = SnapTo;
@@ -46,6 +56,7 @@ public class Puzzle_Piece : MonoBehaviour
             _puzzle.Colors[Slot.spot] = this.gameObject;    
             _puzzle.Spots [Slot.spot] = collision.gameObject;
             //Debug.Log($"Put: {this.gameObject} in: {Slot.spot}");
+        }
         
     
     }
