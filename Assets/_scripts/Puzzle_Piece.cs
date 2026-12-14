@@ -43,7 +43,7 @@ public class Puzzle_Piece : MonoBehaviour
         }
     }
 
-    void OnCollisionStay(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
         Puzzle_Slots Slot = collision.gameObject.GetComponent<Puzzle_Slots>();
 
@@ -51,11 +51,18 @@ public class Puzzle_Piece : MonoBehaviour
 
             Vector3 SnapTo = collision.gameObject.transform.position;
             //Debug.Log("Collided with" + collision);
+            if(!Slot.isFull){
             this.transform.position = SnapTo;
             snapped = true;
+            Slot.isFull = true;
             _puzzle.Colors[Slot.spot] = this.gameObject;    
             _puzzle.Spots [Slot.spot] = collision.gameObject;
             //Debug.Log($"Put: {this.gameObject} in: {Slot.spot}");
+            }
+            else
+            {
+                Set();
+            }
         }
         
     

@@ -6,6 +6,7 @@ public class Puzzle_Slots : MonoBehaviour
 {
     public int spot;
     public string CorrectColor;
+    public bool isFull = false;
 
     public void ChangeColor(int degree)
     {

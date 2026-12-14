@@ -11,7 +11,7 @@ public class main : MonoBehaviour
         GameObject textBox = GameObject.Find("Dialog");
         text = textBox.GetComponent<TextVisible>();
         text.SetVisible();
-        text.Invoke("SetInvisible", 3);
+        text.Invoke("SetInvisible", 5);
         DontDestroyOnLoad(this.gameObject);
 
 

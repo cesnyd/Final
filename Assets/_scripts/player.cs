@@ -11,6 +11,7 @@ public class player : MonoBehaviour
 
     private Rigidbody rigid;
     private Vector3 input;
+    private float hAxis;
 
     public bool hasKey = false;
     public Text text;
@@ -26,15 +27,16 @@ public class player : MonoBehaviour
     {
         Scene puzzle = SceneManager.GetSceneByName("_chest_puzzel");
         if(!puzzle.isLoaded){
-        float hAxis = Input.GetAxis("Horizontal");
+         hAxis = Input.GetAxis("Horizontal");
 
-        Vector3 pos = transform.position;
-        pos.x += hAxis * speed * Time.deltaTime;
-        transform.position = pos;
+        // Vector3 pos = transform.position;
+        // pos.x += hAxis * speed * Time.deltaTime;
+        // transform.position = pos;
 
         if (Input.GetKeyDown(KeyCode.D))
         {
             transform.rotation = Quaternion.Euler(0, 0, 0);
+
 
 
         }
@@ -45,8 +47,10 @@ public class player : MonoBehaviour
             }
 
        
-        if (pos.y <= -300f)
+        if (transform.position.y <= -300f)
         {
+            Camera.main.transform.parent = null; 
+            SceneManager.MoveGameObjectToScene(Camera.main.gameObject, SceneManager.GetActiveScene());
             SceneManager.LoadScene("_end_screen_1");
         }
         }
@@ -55,6 +59,12 @@ public class player : MonoBehaviour
             text.enabled = true;
         }
     }
+
+    void FixedUpdate() {
+    
+    rigid.velocity = new Vector3(Input.GetAxis("Horizontal") * speed, rigid.velocity.y, 0);
+    }
+
 
 
     void OnCollisionStay(Collision collision)

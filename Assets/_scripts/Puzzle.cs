@@ -45,6 +45,7 @@ public class Puzzle : MonoBehaviour
     {
         for(int i = 0; i < 5; i++)
         {
+             if(Spots[i] == null) continue;
             GameObject tempPiece = Colors[i];
             GameObject another = Spots[i];
             Puzzle_Slots slot = another.GetComponent<Puzzle_Slots>();
@@ -53,6 +54,7 @@ public class Puzzle : MonoBehaviour
             Puzzle_Piece AHHH = tempPiece.GetComponent<Puzzle_Piece>();
             AHHH.Set();
             AHHH.snapped = false;
+            slot.isFull = false;
             Colors[i] = null;
         }
     }
