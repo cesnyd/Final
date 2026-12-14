@@ -56,7 +56,7 @@ public class new_character : MonoBehaviour
 
             }
         float dist = Vector3.Distance(transform.position, sink.position);
-        float distDoor = Vector3.Distance(transform.position, sink.position);
+        float distDoor = Vector3.Distance(transform.position, door.position);
         if (dist <= range)
         {
             if(sinkEvent == false){
@@ -83,7 +83,7 @@ public class new_character : MonoBehaviour
                 text.text = "A door, I need to get out";
                 hidden.Invoke("SetVisible", 2);
                 hidden.Invoke("SetInvisible", 6);
-                if (Input.GetKeyDown(KeyCode.E))
+                if (Input.GetKeyDown(KeyCode.E) && bobbypin == true)
             {
                 Camera.main.transform.parent = null; 
                 SceneManager.MoveGameObjectToScene(Camera.main.gameObject, SceneManager.GetActiveScene());
